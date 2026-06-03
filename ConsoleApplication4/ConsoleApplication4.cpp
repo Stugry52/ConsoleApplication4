@@ -117,13 +117,12 @@ void DestroyEventLog(EventLog& log){
 }
 
 void Add(EventLog& log, const string& line){
-    log.lines = new string[log.capacity];
-    if (log.count <= log.capacity){
-        log.lines[log.count + 1] = line;
-    }else{
-        log.lines[0] = nullptr;
-        log.lines[log.count + 1] = line;
+    if (log.count >= log.capacity){
+        log.capacity *= 2;
+        log.lines = new string[log.capacity];
     }
+    log.lines[log.count] = line;
+    log.count++;  
 }
 
 void Print(const EventLog& log){
